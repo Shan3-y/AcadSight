@@ -34,30 +34,13 @@ See `backend/supabase/admin_setup.sql` (staff are promoted and assigned students
 7. Supabase Dashboard > Authentication: for quick testing you may turn off "Confirm email";
    also turn ON "Prevent use of leaked passwords".
 
-## What changed in step 6
-- Questionnaire is its own required page for NEW students only (includes a mandatory student number).
-  Existing students go straight to Home and update answers under **My info**.
-- "Current GPA" is now **Previous GPA** (stored in the same `gpa` column / model input).
-- Instructor & admin portals: per-student **Attendance & records** page, and **Import CSV**
-  (matches rows to students by student number; any day in a week is moved to that Monday).
-- Migration `003_student_no_and_admin_edit.sql` is applied to acadsight-db: student numbers are
-  uppercase, format-checked and locked once set; admins can edit records/interventions.
-- Backend errors now return readable messages; `GET /health` reports missing settings.
 
 ## Create instructor / counselor accounts (current method)
 1. Supabase Dashboard > Authentication > Users > Add user > Create new user (email + password, tick Auto Confirm).
 2. SQL Editor: run the snippets in `backend/supabase/admin_setup.sql` (promote to `staff`, assign students).
    Admins see all students; staff see only their assigned students.
 
-## Step 7 (attendance redesign)
-- Instructors own daily attendance (roster screen, "Mark all present", daily or weekly); admins override and audit.
-- Admin owns classes and enrollment; instructors have a read-only roster.
-- Instructor dashboards are class-level; admin dashboards are school-wide.
-- Migrations 004 + 005 applied to acadsight-db. Old `teacher_records` kept as `teacher_records_legacy`.
-- Staff & admin guide: `docs/Staff_and_Admin_Guide.md`.
-- Backend now reads `backend/.env` itself (that was why "Could not reach the database" appeared).
 
-## Step 8
 - Roles are now: student, instructor, counselor, admin (`staff` was renamed `instructor`).
 - Staff sign up with an ID number from an admin-imported list (role comes from the list); wrong ID = no account.
 - Admin screens: Staff (list, CSV import, roles, counselor caseloads) and Reports (attendance + audit log, CSV export).
