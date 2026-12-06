@@ -1,0 +1,58 @@
+{
+ "dropout_classification": {
+  "best_model": "HistGradientBoosting (isotonic-calibrated, 3-fold)",
+  "features": [
+   "age",
+   "gpa",
+   "attendance_rate",
+   "study_hours_per_day",
+   "stress_index",
+   "engagement_score",
+   "gender",
+   "socio_economic_flag",
+   "scholarship",
+   "part_time_job"
+  ],
+  "gpa_scale": "1.00 (highest) to 3.00 (lowest)",
+  "risk_tiers": {
+   "low_max_exclusive": 0.31,
+   "high_min_inclusive": 0.7,
+   "actions": {
+    "Low Risk": "No intervention needed",
+    "Moderate Risk": "Monitor closely; send automated study & tutoring resources",
+    "High Risk": "Urgent 1-on-1 advisor/counselor intervention"
+   }
+  },
+  "threshold_config": {
+   "rule": "largest threshold with recall >= 0.88 on the validation split",
+   "high_min_fixed": 0.7
+  },
+  "evaluation": {
+   "protocol": "duplicates removed first (35,544 of 88,518 rows were exact duplicates), then stratified 64/16/20 train/validation/test split",
+   "test_rows": 10595,
+   "light_model": {
+    "auc": 0.8918,
+    "brier": 0.1319,
+    "recall": 0.8933,
+    "precision": 0.7261,
+    "accuracy": 0.7711,
+    "threshold": 0.31
+   },
+   "previous_random_forest_on_same_rows": {
+    "auc": 0.895,
+    "brier": 0.1288,
+    "recall": 0.8511,
+    "precision": 0.7923,
+    "threshold": 0.3542452092398233,
+    "note": "may be optimistic: it may have trained on duplicates of these rows. Its self-reported AUC of 0.94 was inflated by duplicate rows."
+   },
+   "tier_agreement_with_previous_model": 0.8739,
+   "tier_share_on_test": {
+    "low": 0.365,
+    "moderate": 0.27,
+    "high": 0.364
+   },
+   "file_size_mb": 0.46
+  }
+ }
+}

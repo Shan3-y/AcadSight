@@ -1,0 +1,10 @@
+# Models were pickled with scikit-learn 1.6.1 - do NOT upgrade without retraining
+scikit-learn==1.6.1
+joblib
+numpy
+pandas
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+pytest

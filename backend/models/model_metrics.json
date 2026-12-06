@@ -1,0 +1,77 @@
+{
+  "dropout_classification": {
+    "best_model": "Random Forest",
+    "calibration": "isotonic",
+    "gpa_scale": "1.00 (highest) to 3.00 (lowest)",
+    "features": [
+      "age",
+      "gpa",
+      "attendance_rate",
+      "study_hours_per_day",
+      "stress_index",
+      "engagement_score",
+      "gender",
+      "socio_economic_flag",
+      "scholarship",
+      "part_time_job"
+    ],
+    "threshold_config": {
+      "target_recall": 0.85,
+      "margin": 0.03,
+      "high_min_fixed": 0.7,
+      "validation_recall_at_threshold": 0.8803
+    },
+    "test_metrics": {
+      "threshold_used": 0.3542452092398233,
+      "accuracy": 0.8631,
+      "precision": 0.8425,
+      "recall": 0.8848,
+      "f1": 0.8631,
+      "f2": 0.876,
+      "roc_auc": 0.9402,
+      "brier": 0.0935,
+      "confusion_matrix": {
+        "TN": 7642,
+        "FP_false_alarms": 1428,
+        "FN_missed": 995,
+        "TP": 7639
+      }
+    },
+    "risk_tiers": {
+      "low_max_exclusive": 0.3542452092398233,
+      "high_min_inclusive": 0.7,
+      "actions": {
+        "Low Risk": "No intervention needed",
+        "Moderate Risk": "Monitor closely; send automated study & tutoring resources",
+        "High Risk": "Urgent 1-on-1 advisor/counselor intervention"
+      }
+    }
+  },
+  "performance_regression": {
+    "best_model": "Linear Regression",
+    "features": [
+      "Hours_Studied",
+      "Attendance",
+      "Previous_Scores",
+      "Sleep_Hours",
+      "Tutoring_Sessions",
+      "Motivation_Level",
+      "Parental_Involvement",
+      "Access_to_Resources",
+      "Extracurricular_Activities",
+      "Internet_Access",
+      "Family_Income",
+      "Gender"
+    ],
+    "cv_r2": {
+      "Linear Regression": 0.7084,
+      "Decision Tree": 0.3793,
+      "Random Forest": 0.6339
+    },
+    "test_metrics": {
+      "mae": 0.8833,
+      "rmse": 2.3192,
+      "r2": 0.642
+    }
+  }
+}
