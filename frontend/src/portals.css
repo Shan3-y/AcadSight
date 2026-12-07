@@ -1,4 +1,5 @@
 .ps {
+  color-scheme: light;
   --bg: #f4f1e8;
   --card: #fff;
   --ink: #15261f;
@@ -18,6 +19,7 @@
 
 .ps-dark,
 .ps-staff {
+  color-scheme: dark;
   --bg: #101c17;
   --card: #17271f;
   --ink: #f3efe3;
@@ -597,6 +599,11 @@
   color: inherit;
   cursor: pointer;
   text-align: left;
+}
+
+.ps select option {
+  background: var(--card);
+  color: var(--ink);
 }
 
 .ps-roster li>select {
