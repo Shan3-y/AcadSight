@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 export type NavItem = { id: string; label: string; icon: string }
 const ICONS: Record<string, string> = {
@@ -18,6 +18,15 @@ export default function Shell(props: {
   theme: 'student' | 'staff'; title: string; items: NavItem[]; active: string
   onNav: (id: string) => void; userName: string; onSignOut: () => void; children: ReactNode
 }) {
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('acadsight-theme')
+    return saved ? saved === 'dark' : props.theme === 'staff'
+  })
+  const toggleTheme = () => setDark((prev) => {
+    const next = !prev
+    localStorage.setItem('acadsight-theme', next ? 'dark' : 'light')
+    return next
+  })
   const nav = (cls: string) => props.items.length > 0 && (
     <nav className={cls} aria-label={props.title}>
       {props.items.map((it) => (
@@ -29,16 +38,23 @@ export default function Shell(props: {
     </nav>
   )
   return (
-    <div className={`ps ps-${props.theme}`}>
+    <div className={`ps ${dark ? 'ps-dark' : ''}`}>
       <aside className="ps-side">
         <div className="ps-brand"><img src="/acadsight-logo.png" alt="" /><span>AcadSight<small>{props.title}</small></span></div>
         {nav('ps-nav')}
         <div className="ps-user"><span>{props.userName || 'Account'}</span>
-          <button type="button" onClick={props.onSignOut}>Sign out</button></div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <button type="button" onClick={toggleTheme} aria-label="Toggle color theme">{dark ? 'Light mode' : 'Dark mode'}</button>
+            <button type="button" onClick={props.onSignOut}>Sign out</button>
+          </div>
+        </div>
       </aside>
       <header className="ps-top">
         <div className="ps-brand"><img src="/acadsight-logo.png" alt="" /><span>AcadSight<small>{props.title}</small></span></div>
-        <button type="button" onClick={props.onSignOut}>Sign out</button>
+        <div style={{ display: 'flex', gap: 6 }}>
+          <button type="button" onClick={toggleTheme} aria-label="Toggle color theme">{dark ? 'Light' : 'Dark'}</button>
+          <button type="button" onClick={props.onSignOut}>Sign out</button>
+        </div>
       </header>
       <main className="ps-main">{props.children}</main>
       {nav('ps-bottom')}

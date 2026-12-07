@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AcadSight</string>
+    <string name="title_activity_main">AcadSight</string>
+    <string name="package_name">com.acadsight.app</string>
+    <string name="custom_url_scheme">com.acadsight.app</string>
+</resources>

@@ -127,6 +127,7 @@ export default function StudentPortal({ profile, onSignOut, onProfileChange }: {
         {!profile.student_no && (
           <p className="ps-warn">Please add your student number in <button type="button" className="ps-link" onClick={() => setView('info')}>My info</button> so your teachers’ records can be matched to you.</p>
         )}
+        <SubjectForecasts studentId={profile.id} own studentClasses={overview?.classes ?? []} classesLoading={overviewLoading} />
         <section className="ps-card">
           <p className="ps-kicker">Attendance</p>
           <h2>Attendance by class</h2>
@@ -155,7 +156,6 @@ export default function StudentPortal({ profile, onSignOut, onProfileChange }: {
             </div>
           )}
         </section>
-        <SubjectForecasts studentId={profile.id} own studentClasses={overview?.classes ?? []} classesLoading={overviewLoading} />
       </>)}
     </Shell>
   )
