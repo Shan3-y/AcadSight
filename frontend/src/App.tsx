@@ -265,7 +265,6 @@ export default function App() {
         </button>
         <div className="header-actions">
           <span className="term">Student success platform</span>
-          <button className="header-sign-in" type="button" onClick={() => openPortal(portal)}>Sign in</button>
         </div>
       </header>
 
