@@ -27,9 +27,9 @@ SERVICE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 CORS_ORIGINS = [o.strip() for o in os.getenv(
     "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 ).split(",")]
-# Lighter dropout model (0.46 MB) is used when present; set DROPOUT_MODEL_FILE=dropout_model.joblib to use the old 89 MB one.
+# Default to the full dropout model (89 MB); set DROPOUT_MODEL_FILE=dropout_model_light.joblib to use the light model.
 _LIGHT = "dropout_model_light.joblib"
-DROPOUT_FILE = os.getenv("DROPOUT_MODEL_FILE") or (_LIGHT if (MODELS_DIR / _LIGHT).exists() else "dropout_model.joblib")
+DROPOUT_FILE = os.getenv("DROPOUT_MODEL_FILE") or "dropout_model.joblib"
 USING_LIGHT = DROPOUT_FILE == _LIGHT
 DROPOUT_METRICS_FILE = "dropout_light_metrics.json" if USING_LIGHT else "model_metrics.json"
 MODEL_VERSION = "dropout-hgb-light-v1" if USING_LIGHT else "dropout-rf-cal-v1"

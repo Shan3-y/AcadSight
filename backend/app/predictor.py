@@ -85,3 +85,49 @@ def predict(q: dict, weeks: list[dict]) -> dict:
         engagement_score=engagement, confidence="low" if low_conf else "normal",
         defaults_used=used, model_version=MODEL_VERSION,
         reasons=build_reasons(tier, weeks, attendance, engagement, q))
+
+
+@lru_cache(maxsize=1)
+def _performance_model():
+    return joblib.load(config.MODELS_DIR / "performance_model.joblib")
+
+
+def _lmh(val: object, default: str = "Medium") -> str:
+    s = str(val or "").strip().lower()
+    if s in ("low", "medium", "high"):
+        return s.capitalize()
+    return default
+
+
+def predict_exam_score(
+    q: dict | None,
+    attendance_rate: float | None,
+    previous_score: float | None,
+) -> float | None:
+    """Predict exam score (0-100) using performance_model.joblib and questionnaire + attendance."""
+    if previous_score is None:
+        return None
+    q = q or {}
+    study_daily = q.get("study_hours_per_day")
+    hours_studied = float(study_daily) * 7 if study_daily is not None else 20.0
+    sleep_hours = float(q["sleep_hours"]) if q.get("sleep_hours") is not None else 7.0
+    tutoring = int(q["tutoring_sessions_per_month"]) if q.get("tutoring_sessions_per_month") is not None else 1
+    attendance = float(attendance_rate) if attendance_rate is not None else 80.0
+    gender = "Female" if str(q.get("gender") or "").strip().lower() == "female" else "Male"
+
+    row = {
+        "Hours_Studied": hours_studied,
+        "Attendance": attendance,
+        "Previous_Scores": float(previous_score),
+        "Sleep_Hours": sleep_hours,
+        "Tutoring_Sessions": tutoring,
+        "Motivation_Level": _lmh(q.get("motivation_level")),
+        "Parental_Involvement": _lmh(q.get("parental_involvement")),
+        "Access_to_Resources": _lmh(q.get("access_to_resources")),
+        "Extracurricular_Activities": "Yes" if q.get("extracurricular") else "No",
+        "Internet_Access": "Yes" if q.get("internet_access") else "No",
+        "Family_Income": _lmh(q.get("family_income")),
+        "Gender": gender,
+    }
+    pred = float(_performance_model().predict(pd.DataFrame([row]))[0])
+    return round(min(max(pred, 0.0), 100.0), 1)

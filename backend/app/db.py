@@ -91,16 +91,9 @@ def student_overview(student_id: str) -> dict:
 
 
 def _next_assessment_forecast(percentages: list[float]) -> float | None:
-    if len(percentages) < 2:
+    if not percentages:
         return None
-    count = len(percentages)
-    mean_x = (count - 1) / 2
-    mean_y = sum(percentages) / count
-    variance = sum((x - mean_x) ** 2 for x in range(count))
-    slope = sum((x - mean_x) * (score - mean_y)
-                for x, score in enumerate(percentages)) / variance
-    forecast = mean_y + slope * (count - mean_x)
-    return round(min(max(forecast, 0), 100), 1)
+    return round(min(max(percentages[-1], 0), 100), 1)
 
 
 def student_subject_predictions(student_id: str, class_id: str | None = None) -> dict | None:
@@ -138,16 +131,25 @@ def student_subject_predictions(student_id: str, class_id: str | None = None) ->
             percentages[assessment["class_id"]].append(
                 100 * score_by_assessment[assessment["id"]] / float(assessment["max_score"]))
 
+    q = latest_questionnaire(student_id)
+    overview = student_overview(student_id)
+    attendance_by_class = {
+        c["id"]: c.get("attendance_rate") for c in overview.get("classes", [])
+    }
+
+    from .predictor import predict_exam_score
+
     subjects = []
     for course in classes:
         recorded = percentages.get(course["id"], [])
+        latest = recorded[-1] if recorded else None
         subjects.append({
             "class_id": course["id"],
             "code": course["code"],
             "name": course["name"],
             "term": course["term"],
             "assessments_recorded": len(recorded),
-            "predicted_score": _next_assessment_forecast(recorded),
+            "predicted_score": predict_exam_score(q, attendance_by_class.get(course["id"]), latest),
         })
     subjects.sort(key=lambda row: (row["term"], row["code"]))
     return {"subjects": subjects}
