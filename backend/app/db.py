@@ -131,17 +131,25 @@ def student_subject_predictions(student_id: str, class_id: str | None = None) ->
             percentages[assessment["class_id"]].append(
                 100 * score_by_assessment[assessment["id"]] / float(assessment["max_score"]))
 
+    q = latest_questionnaire(student_id)
+    overview = student_overview(student_id)
+    attendance_by_class = {
+        c["id"]: c.get("attendance_rate") for c in overview.get("classes", [])
+    }
+
+    from .predictor import predict_exam_score
+
     subjects = []
     for course in classes:
         recorded = percentages.get(course["id"], [])
+        latest = recorded[-1] if recorded else None
         subjects.append({
             "class_id": course["id"],
             "code": course["code"],
             "name": course["name"],
             "term": course["term"],
             "assessments_recorded": len(recorded),
-            "latest_score": round(min(max(recorded[-1], 0), 100), 1) if recorded else None,
-            "predicted_score": _next_assessment_forecast(recorded),
+            "predicted_score": predict_exam_score(q, attendance_by_class.get(course["id"]), latest),
         })
     subjects.sort(key=lambda row: (row["term"], row["code"]))
     return {"subjects": subjects}
