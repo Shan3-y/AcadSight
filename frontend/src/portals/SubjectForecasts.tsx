@@ -37,7 +37,7 @@ export default function SubjectForecasts({ studentId, own = false, studentClasse
           {busy ? 'Updating…' : 'Refresh'}
         </button>}
       </div>
-      <p className="ps-muted">Trend estimates use recorded quiz and exam scores normalized to a 100-point scale. They are estimates, not grades; at least two scored assessments are needed.</p>
+      <p className="ps-muted">Predictions use the latest recorded quiz or exam score normalized to a 100-point scale.</p>
       {own && (<>
         {classesLoading && <p className="ps-muted">Loading your subjects…</p>}
         {!classesLoading && studentClasses.length === 0 && <p className="ps-muted">You are not currently enrolled in any subjects.</p>}
@@ -80,7 +80,7 @@ export default function SubjectForecasts({ studentId, own = false, studentClasse
               ) : (
                 <>
                   <p className="ps-big">{subject.predicted_score}<small> / 100</small></p>
-                  <p className="ps-muted">Estimated next score · based on {subject.assessments_recorded} recorded assessments</p>
+                  <p className="ps-muted">Based on latest recorded score</p>
                 </>
               )}
             </section>
